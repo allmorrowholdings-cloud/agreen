@@ -4,7 +4,7 @@ import { withSentryConfig } from '@sentry/nextjs';
 
 const nextConfig: NextConfig = {
   basePath: process.env.NEXT_PUBLIC_AGREEN_MOUNT === 'true' ? '/aGreen' : '',
-  output: 'standalone',
+  output: process.env.VERCEL === '1' ? undefined : 'standalone',
   outputFileTracingRoot: path.join(process.cwd(), '../..'),
   poweredByHeader: false,
   experimental: { serverActions: { bodySizeLimit: '8mb' } },
