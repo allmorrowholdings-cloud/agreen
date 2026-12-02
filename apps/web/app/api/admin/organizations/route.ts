@@ -45,6 +45,15 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Organization was not found.' }, { status: 404 });
     }
 
+    if(existing.verification_status===verificationStatus){
+      return NextResponse.json({
+        ok:true,
+        unchanged:true,
+        status:verificationStatus,
+        organizationId
+      });
+    }
+
     const { data: org, error: updateError } = await admin
       .from('organizations')
       .update({ verification_status: verificationStatus, updated_at: new Date().toISOString() })
@@ -74,7 +83,9 @@ export async function POST(req: Request) {
               ? 'Your organization is verified. Marketplace visibility and verified organization features are now available.'
               : verificationStatus === 'rejected'
                 ? 'Open Organization settings, review your information and contact aGreen support if you need help.'
-                : 'aGreen Operations will continue the review process.'
+                : verificationStatus === 'suspended'
+                  ? 'Your organization has been suspended. Contact aGreen support for assistance.'
+                  : 'aGreen Operations will continue the review process.'
           }`,
           { organization_id: organizationId, verification_status: verificationStatus }
         )
