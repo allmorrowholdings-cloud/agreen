@@ -10,12 +10,12 @@
   },
   "crons": [
     {
-      "path": "/api/cron/match",
-      "schedule": "0 * * * *"
+      "path": "/aGreen/api/cron/match",
+      "schedule": "0 0 * * *"
     },
     {
-      "path": "/api/cron/payments",
-      "schedule": "20 * * * *"
+      "path": "/aGreen/api/cron/payments",
+      "schedule": "20 0 * * *"
     }
   ]
 }
