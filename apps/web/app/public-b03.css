@@ -56,3 +56,78 @@ html:not([data-installed="true"]) .ag-install-help p{color:#333}
 .ag-about-grid h3{font-size:1.45rem;font-weight:550;letter-spacing:-.03em}
 .corporate-footer .am-universal-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:767px){.ag-about-opening,.ag-about-split,.ag-about-grid,.ag-b03-module-grid{grid-template-columns:1fr}.ag-about-opening,.ag-about-split{gap:1.5rem}.ag-b03-module{padding-right:0}}
+
+/* Batch 04G: Premium monochrome contrast */
+
+html:not([data-installed="true"]) .ag-b03-hero {
+    background: #171717;
+    color: #fafafa;
+}
+
+html:not([data-installed="true"]) .ag-b03-copy h1 {
+    color: #fafafa;
+}
+
+html:not([data-installed="true"]) .ag-b03-copy h1 span {
+    color: #c6c6c6;
+    font-style: normal;
+}
+
+html:not([data-installed="true"]) .ag-b03-copy p {
+    color: #c6c6c6;
+}
+
+html:not([data-installed="true"]) .ag-b03-hero .btn.cq-btn-primary {
+    background: #eeeeee;
+    color: #070707;
+    border-color: #eeeeee;
+}
+
+html:not([data-installed="true"]) .ag-b03-hero .btn.cq-btn-outline {
+    background: transparent;
+    color: #fafafa;
+    border-color: #999;
+}
+
+html:not([data-installed="true"]) .ag-b03-art img {
+    filter: saturate(.7);
+}
+
+html:not([data-installed="true"]) .ag-b03-services {
+    width: 100%;
+    padding-inline: max(5.5%, calc((100% - 88rem) / 2));
+    background: #e8e8e8;
+    color: #070707;
+}
+
+html:not([data-installed="true"]) .ag-b03-module {
+    border-color: #bcbcbc;
+}
+
+html:not([data-installed="true"]) .ag-b03-closing {
+    background: #fafafa;
+}
+
+html:not([data-installed="true"]) .ag-install-help {
+    color: #fafafa;
+    border-color: #777;
+}
+
+html:not([data-installed="true"]) .ag-install-help p {
+    color: #ccc;
+}
+
+/* Batch 04H: Exact hero photograph */
+html:not([data-installed="true"]) .ag-b03-hero {background:#171717;color:#fafafa}
+html:not([data-installed="true"]) .ag-b03-copy h1 {color:#fafafa}
+html:not([data-installed="true"]) .ag-b03-copy h1 span {color:#c6c6c6;font-style:normal}
+html:not([data-installed="true"]) .ag-b03-copy p {color:#c6c6c6}
+html:not([data-installed="true"]) .ag-b03-hero .btn.cq-btn-primary {background:#eee;color:#070707;border-color:#eee}
+html:not([data-installed="true"]) .ag-b03-hero .btn.cq-btn-outline {background:transparent;color:#fafafa;border-color:#999}
+html:not([data-installed="true"]) .ag-b03-art img {width:100%;height:auto;aspect-ratio:auto;object-fit:contain;filter:none;display:block}
+html:not([data-installed="true"]) .ag-b03-services {width:100%;padding-inline:max(5.5%,calc((100% - 88rem) / 2));background:#e8e8e8;color:#070707}
+html:not([data-installed="true"]) .ag-b03-module {border-color:#bcbcbc}
+html:not([data-installed="true"]) .ag-b03-closing {background:#fafafa}
+html:not([data-installed="true"]) .ag-install-help {color:#fafafa;border-color:#777}
+html:not([data-installed="true"]) .ag-install-help p {color:#ccc}
+/* End Batch 04H */

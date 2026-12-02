@@ -31,7 +31,7 @@ export default function Home() {
         <div className="ag-b03-copy"><h1 id="ag-title">Value, <span>before waste.</span></h1><p>Find the next buyer or productive use for surplus food and materials.</p>
           <div className="ag-b03-actions"><Link className="btn cq-btn-primary" href="/marketplace">Explore marketplace <ArrowUpRight size={18} aria-hidden="true"/></Link><InstallButton/></div>
         </div>
-        <figure className="ag-b03-art"><Image src={appPath('/cirquvo-resource-cta-ai.jpg')} alt="Agricultural produce ready for exchange" width={960} height={720} priority sizes="(max-width: 767px) 89vw, 45vw"/></figure>
+        <figure className="ag-b03-art"><Image src={appPath('/media/agreen-hero-produce.jpg')} alt="Fresh fruit and vegetables arranged in wooden crates" width={2048} height={1075} priority sizes="(max-width: 767px) 89vw, 45vw"/></figure>
       </div>
     </section>
     <section className="ag-b03-wrap ag-b03-services" aria-labelledby="ag-services-title">
