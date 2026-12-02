@@ -1,0 +1,22 @@
+/* Batch 03: public editorial surfaces only. Shared chrome and installed shell unchanged. */
+.ag-b03-wrap{width:min(89%,88rem);margin-inline:auto;min-width:0}
+.ag-b03-hero{background:#070707;color:#fafafa;padding-block:clamp(3rem,7vw,7rem)}
+.ag-b03-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.ag-b03-copy{min-width:0}.ag-b03-copy h1{font:500 clamp(3.1rem,6.5vw,7.5rem)/.99 var(--sans);letter-spacing:-.07em;margin:0;text-wrap:balance;color:inherit;max-width:12ch}
+.ag-b03-copy h1 em{font-weight:450;color:#bcbcbc}.ag-b03-copy p{max-width:36ch;font-size:clamp(1.05rem,1.5vw,1.35rem);line-height:1.5;color:#bcbcbc;margin:1.5rem 0 2rem}
+.ag-b03-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}.ag-b03-actions .btn{gap:.65rem;max-width:100%;white-space:normal;text-align:center}
+.ag-b03-hero .btn.cq-btn-primary{background:#eee;color:#070707;border-color:#eee}.ag-b03-hero .btn.cq-btn-outline{background:transparent;color:#fafafa;border-color:#888}
+.ag-b03-art{margin:0;min-width:0}.ag-b03-art img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1)}
+.ag-b03-services{padding-block:clamp(3rem,7vw,7rem)}.ag-b03-section-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end;gap:1.5rem;margin-bottom:2.5rem}
+.ag-b03-section-head h2,.ag-b03-closing h2,.ag-b03-editorial h1{font:500 clamp(2.2rem,4.5vw,5rem)/1.06 var(--sans);letter-spacing:-.055em;margin:0;text-wrap:balance}
+.ag-b03-section-head p,.ag-b03-module p,.ag-b03-editorial p{color:var(--ag-subtle);line-height:1.6;margin:0}
+.ag-b03-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(1rem,3vw,3rem)}
+.ag-b03-module{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:.75rem;padding:2rem 2rem 2rem 0;position:relative;border-top:1px solid var(--ag-line);color:var(--ag-ink);text-decoration:none;transition:opacity .18s}
+.ag-b03-module h3{font-size:clamp(1.25rem,2vw,1.8rem);font-weight:550;letter-spacing:-.035em;margin:.5rem 0 0}.ag-b03-module p{max-width:32ch}.ag-b03-module .ag-b03-arrow{position:absolute;right:0;top:2rem}.ag-b03-module:hover h3{text-decoration:underline;text-underline-offset:.2em}.ag-b03-module:hover{opacity:.8}
+.ag-b03-closing{background:var(--ag-surface);border-top:1px solid var(--ag-line);padding-block:clamp(3rem,6vw,6rem);text-align:center}.ag-b03-closing h2{color:var(--ag-ink)}.ag-b03-closing p{color:var(--ag-subtle);margin:1rem auto 1.5rem}.ag-b03-closing .btn{gap:.65rem}.ag-b03-textlink{display:block;width:fit-content;margin:1rem auto 0;color:var(--ag-ink);text-decoration:underline;text-underline-offset:.2em}
+.ag-b03-editorial .ag-b03-wrap{max-width:88rem}.ag-b03-editorial-head{max-width:60rem;padding-bottom:clamp(2rem,5vw,4rem)}.ag-b03-editorial-head p{max-width:55ch;font-size:clamp(1.05rem,1.5vw,1.35rem);margin-top:1.5rem}.ag-b03-editorial-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:2rem;border-top:1px solid var(--ag-line);padding-block:2rem}.ag-b03-editorial-row h2{font:500 clamp(1.5rem,3vw,2.7rem)/1.1 var(--sans);letter-spacing:-.04em;margin:0}.ag-b03-editorial .ag-b03-actions{margin-top:2rem}
+.ag-b03-contact h1,.ag-b03-marketplace h1{font-weight:500;letter-spacing:-.055em;line-height:1.04;text-wrap:balance;font-size:clamp(2.4rem,5vw,5rem)}.ag-b03-marketplace .section-grid>*{min-width:0}
+@media(max-width:991px){.ag-b03-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.ag-b03-hero-grid,.ag-b03-section-head,.ag-b03-editorial-row{grid-template-columns:1fr;gap:1.25rem}.ag-b03-copy h1{font-size:clamp(3rem,10vw,5rem)}.ag-b03-art{margin-top:1rem}.ag-b03-section-head{margin-bottom:1.5rem}}
+@media(max-width:420px){.ag-b03-module-grid{column-gap:1rem}.ag-b03-module{padding:1.5rem 1.5rem 1.5rem 0}.ag-b03-module .ag-b03-arrow{width:16px;top:1.5rem}.ag-b03-module p{font-size:.9rem}.ag-b03-actions>.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.ag-b03-module{transition:none}}

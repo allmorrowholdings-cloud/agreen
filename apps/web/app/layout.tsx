@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './globals.css';
 import './design.css';
+import './public-b03.css';
 import './corporate-footer.css';
 import { appPath, basePath } from '@/lib/app-path';
 import { Nav } from '@/components/Nav';
