@@ -1,0 +1,21 @@
+{
+  "framework": "nextjs",
+  "regions": [
+    "fra1"
+  ],
+  "functions": {
+    "app/api/**/*.ts": {
+      "maxDuration": 30
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/match",
+      "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/payments",
+      "schedule": "20 * * * *"
+    }
+  ]
+}

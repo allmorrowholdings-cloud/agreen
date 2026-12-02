@@ -1,0 +1,26 @@
+{
+  "name": "cirquvo-platform",
+  "version": "1.3.0",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=apps/web",
+    "start": "npm run start --workspace=apps/web",
+    "typecheck": "npm run typecheck --workspace=apps/web",
+    "test": "npm run test --workspace=apps/web",
+    "db:migrate": "node --env-file=apps/web/.env.local scripts/migrate.mjs",
+    "verify:env": "node --env-file=apps/web/.env.local scripts/verify-env.mjs",
+    "setup": "npm run verify:env && npm run db:migrate",
+    "verify:launch": "node --env-file=apps/web/.env.local scripts/verify-env.mjs --launch",
+    "verify:release": "npm run verify:launch && npm run test && npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "postgres": "3.4.9"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

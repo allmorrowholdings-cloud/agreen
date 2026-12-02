@@ -1,0 +1,27 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    env_file:
+      - ./apps/web/.env.local
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    depends_on:
+      intelligence:
+        condition: service_healthy
+  intelligence:
+    build:
+      context: ./services/intelligence
+      dockerfile: Dockerfile
+    env_file:
+      - ./services/intelligence/.env
+    ports:
+      - "8000:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

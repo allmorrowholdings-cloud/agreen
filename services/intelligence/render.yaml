@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: cirquvo-intelligence
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true

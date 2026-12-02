@@ -1,0 +1,14 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="forest" x1="18" y1="18" x2="102" y2="108" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7257"/><stop offset=".48" stop-color="#12382B"/><stop offset="1" stop-color="#0D2C22"/></linearGradient>
+ <linearGradient id="lime" x1="35" y1="20" x2="86" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#DDF7A7"/><stop offset=".55" stop-color="#B8EF63"/><stop offset="1" stop-color="#77B83E"/></linearGradient>
+ <linearGradient id="gold" x1="33" y1="12" x2="86" y2="105" gradientUnits="userSpaceOnUse"><stop stop-color="#F2C572"/><stop offset=".52" stop-color="#D4A017"/><stop offset="1" stop-color="#A87508"/></linearGradient>
+</defs>
+<rect width="128" height="128" rx="32" fill="#10201B"/>
+<rect x="2" y="2" width="124" height="124" rx="30" stroke="#B8EF63" stroke-opacity=".30" stroke-width="2"/>
+<path d="M28 91C36 69 49 52 72 38C84 31 94 22 101 12C98 28 90 41 76 50C55 64 44 78 38 99L28 91Z" fill="url(#forest)"/>
+<path d="M35 88C43 64 57 46 82 31C90 26 97 19 102 12C99 31 88 45 72 55C56 65 47 77 42 94L35 88Z" fill="url(#lime)"/>
+<path d="M39 47C52 34 68 26 91 22C84 32 74 39 60 44C51 47 44 52 37 59L39 47Z" fill="url(#forest)"/>
+<path d="M42 102C54 92 66 83 83 78C76 89 66 98 51 106L42 102Z" fill="url(#forest)"/>
+<path d="M57 64L60 71L67 74L60 77L57 84L54 77L47 74L54 71L57 64Z" fill="url(#gold)"/>
+</svg>

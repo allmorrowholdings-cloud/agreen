@@ -1,0 +1,6 @@
+<svg width="520" height="112" viewBox="0 0 520 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="q" x1="244" y1="22" x2="309" y2="82" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7257"/><stop offset=".56" stop-color="#12382B"/><stop offset=".57" stop-color="#B8EF63"/><stop offset=".82" stop-color="#77B83E"/><stop offset="1" stop-color="#D4A017"/></linearGradient></defs>
+<text x="8" y="74" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="67" font-weight="500" letter-spacing="8" fill="#10201B">CIR</text>
+<path d="M272 24a29 29 0 1 0 0 58a29 29 0 1 0 0-58Z" stroke="url(#q)" stroke-width="8"/><path d="M285 67l24 22" stroke="#D4A017" stroke-width="8" stroke-linecap="square"/>
+<text x="319" y="74" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="67" font-weight="500" letter-spacing="8" fill="#10201B">UVO</text>
+</svg>

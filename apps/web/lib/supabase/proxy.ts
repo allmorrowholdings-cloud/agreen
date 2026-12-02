@@ -1,0 +1,41 @@
+import { createServerClient } from '@supabase/ssr';
+import { NextResponse, type NextRequest } from 'next/server';
+import { basePath } from '@/lib/app-path';
+import { publicEnv, protectedPaths } from '@/lib/env';
+
+export async function updateSession(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith('/api/') && !['GET','HEAD','OPTIONS'].includes(request.method)) {
+    const origin=request.headers.get('origin');
+    if(origin && origin!==request.nextUrl.origin) return NextResponse.json({error:'Cross-origin request blocked.'},{status:403});
+  }
+  if (!publicEnv.supabaseUrl || !publicEnv.supabaseKey) return NextResponse.next({ request });
+  let response = NextResponse.next({ request });
+  const supabase = createServerClient(publicEnv.supabaseUrl, publicEnv.supabaseKey, {
+    cookieOptions: basePath ? {name: 'agreen-auth', path: basePath} : undefined,
+    cookies: {
+      getAll() { return request.cookies.getAll(); },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+      }
+    }
+  });
+  const { data: { user } } = await supabase.auth.getUser();
+  const pathname = request.nextUrl.pathname;
+  const needsAuth = protectedPaths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+  if (needsAuth && !user) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/signin';
+    url.search = '';
+    url.searchParams.set('next', pathname + request.nextUrl.search);
+    return NextResponse.redirect(url);
+  }
+  if (user && (pathname === '/signin' || pathname === '/signup')) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/entry';
+    url.search = '';
+    return NextResponse.redirect(url);
+  }
+  return response;
+}
