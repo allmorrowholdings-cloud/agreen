@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true }
 };
 export const viewport: Viewport = {themeColor: '#fafafa', viewportFit: 'cover', colorScheme: 'light dark'};
-const restoreTheme = "try{let t=localStorage.getItem('agreen.theme')==='dark'?'dark':'light';document.documentElement.dataset.theme=t;document.documentElement.dataset.bsTheme=t}catch{}";
+const restoreTheme = "try{const installed=matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches||navigator.standalone===true;const t=installed&&localStorage.getItem('agreen.theme')==='dark'?'dark':'light';document.documentElement.dataset.installed=String(installed);document.documentElement.dataset.theme=t;document.documentElement.dataset.bsTheme=t}catch{}";
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html: restoreTheme}}/></head>
     <body><PwaRegister/><Nav/>{children}<Footer/></body></html>;

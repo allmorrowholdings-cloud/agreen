@@ -36,7 +36,7 @@ export default function Home() {
     </section>
     <section className="ag-b03-wrap ag-b03-services" aria-labelledby="ag-services-title">
       <div className="ag-b03-section-head"><h2 id="ag-services-title">Keep resources in circulation.</h2><p>From surplus to supply, find the next opportunity.</p></div>
-      <div className="ag-b03-module-grid">{modules.map(({href,title,copy,icon})=><Link className="ag-b03-module" href={href} key={href}><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[icon]}</svg><h3>{title}</h3><p>{copy}</p><ArrowUpRight className="ag-b03-arrow" size={20} aria-hidden="true"/></Link>)}</div>
+      <div className="ag-b03-module-grid">{modules.map(({href,title,copy,icon})=><Link className="ag-b03-module" href={href} key={href}><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[icon]}</svg><h3>{title}</h3><p>{copy}</p></Link>)}</div>
     </section>
     <section className="ag-b03-closing"><div className="ag-b03-wrap"><h2>Make resources count.</h2><p>Connect with the aGreen network.</p><Link className="btn cq-btn-primary" href="/signup">Join aGreen <ArrowUpRight size={18} aria-hidden="true"/></Link><Link className="ag-b03-textlink" href="/about">About aGreen</Link></div></section>
   </main>;

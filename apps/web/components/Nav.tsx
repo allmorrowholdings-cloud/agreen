@@ -32,9 +32,13 @@ export function Nav() {
       const value = media.matches || (navigator as Navigator & {standalone?: boolean}).standalone === true;
       document.documentElement.dataset.installed = String(value);
       setInstalled(value);
+      let theme = 'light';
+      try { if (value && localStorage.getItem('agreen.theme') === 'dark') theme = 'dark'; } catch {}
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.bsTheme = theme;
+      setDark(theme === 'dark');
     };
     sync();
-    setDark(document.documentElement.dataset.theme === 'dark');
     media.addEventListener('change', sync);
     return () => media.removeEventListener('change', sync);
   }, []);
@@ -43,6 +47,7 @@ export function Nav() {
     if (installed && path === '/') router.replace('/dashboard');
   }, [installed, path, router]);
   function toggleTheme() {
+    if (!installed) return;
     const theme = dark ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.bsTheme = theme;
