@@ -2,29 +2,34 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { appPath } from '@/lib/app-path';
+import { InstallButton } from '@/components/InstallButton';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: { absolute: 'aGreen | Circular Economy, Surplus Exchange & Waste Trading | Allmorrow' },
+  description: 'aGreen by Allmorrow connects surplus food, agricultural by-products and reusable materials with buyers and collection opportunities. Explore resource exchange, surplus rescue and waste trading in Ghana.',
+  alternates: { canonical: 'https://www.allmorrow.com/aGreen' },
+  openGraph: { title: 'aGreen | Circular Economy & Resource Exchange', description: 'Find the next productive use for surplus food and materials.', url: 'https://www.allmorrow.com/aGreen', siteName: 'Allmorrow', type: 'website', images: [{url: 'https://www.allmorrow.com/social-b08/aGreen.jpg', width:1200,height:630,alt:'aGreen by Allmorrow'}] },
+  twitter: {card:'summary_large_image',title:'aGreen | Circular Economy & Resource Exchange',description:'Exchange surplus resources, rescue food and trade waste.',images:['https://www.allmorrow.com/social-b08/aGreen.jpg']}
+};
 
 const modules = [
   {href:'/marketplace',title:'Exchange',copy:'Discover surplus food, reusable materials and by-products.',icon:'exchange'},
   {href:'/rescue',title:'Rescue',copy:'Find a productive use for time-sensitive surplus.',icon:'rescue'},
   {href:'/trade-waste',title:'Trade waste',copy:'Request collection of sorted materials.',icon:'waste'},
-  {href:'/exchange/new',title:'List a resource',copy:'Make available resources visible to potential buyers.',icon:'list'},
-  {href:'/move',title:'Logistics',copy:'Coordinate the movement of resources.',icon:'move'},
-  {href:'/listings',title:'Your listings',copy:'Manage your organisation’s listed resources.',icon:'manage'},
 ];
 const paths: Record<string, React.ReactNode> = {
   exchange:<><path d="M5 8h14l-4-4m4 4-4 4M19 16H5l4 4m-4-4 4-4"/></>,
   rescue:<><path d="M12 21V11M12 16C4 16 3 11 3 5c6 0 10 3 9 11ZM12 12c0-6 4-9 9-9 0 6-3 9-9 9Z"/></>,
   waste:<><path d="m9 4 3-2 4 7m0-4v4h-4M20 12l2 4-3 4h-7m3-3-3 3 3 3M8 20H5l-3-5 4-7m-4 2 4-2 2 4"/></>,
-  list:<><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9h8m-8 4h4m3 3h6m-3-3v6"/></>,
-  move:<><path d="M3 6h12v12H3zM15 10h4l3 4v4h-7"/><circle cx="7" cy="18" r="2" fill="var(--ag-paper)"/><circle cx="18" cy="18" r="2" fill="var(--ag-paper)"/></>,
-  manage:<><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></>,
 };
 export default function Home() {
   return <main className="ag-home ag-b03-home">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({'@context':'https://schema.org','@graph':[{'@type':'WebApplication','@id':'https://www.allmorrow.com/aGreen#product',name:'aGreen',url:'https://www.allmorrow.com/aGreen',description:'Circular economy and resource exchange platform for surplus food and reusable materials.',applicationCategory:'BusinessApplication',operatingSystem:'Web',publisher:{'@type':'Organization','@id':'https://www.allmorrow.com/#organization',name:'Allmorrow',url:'https://www.allmorrow.com/'}},{'@type':'WebPage','@id':'https://www.allmorrow.com/aGreen#webpage',url:'https://www.allmorrow.com/aGreen',name:'aGreen | Circular Economy & Resource Exchange',mainEntity:{'@id':'https://www.allmorrow.com/aGreen#product'},isPartOf:{'@id':'https://www.allmorrow.com/#website'}}]})}}/>
     <section className="ag-b03-hero" aria-labelledby="ag-title">
       <div className="ag-b03-wrap ag-b03-hero-grid">
-        <div className="ag-b03-copy"><h1 id="ag-title">Value, <em>before waste.</em></h1><p>Find the next buyer or productive use for surplus food and materials.</p>
-          <div className="ag-b03-actions"><Link className="btn cq-btn-primary" href="/marketplace">Explore marketplace <ArrowUpRight size={18} aria-hidden="true"/></Link><Link className="btn cq-btn-outline" href="/exchange/new">List a resource</Link></div>
+        <div className="ag-b03-copy"><h1 id="ag-title">Value, <span>before waste.</span></h1><p>Find the next buyer or productive use for surplus food and materials.</p>
+          <div className="ag-b03-actions"><Link className="btn cq-btn-primary" href="/marketplace">Explore marketplace <ArrowUpRight size={18} aria-hidden="true"/></Link><InstallButton/></div>
         </div>
         <figure className="ag-b03-art"><Image src={appPath('/cirquvo-resource-cta-ai.jpg')} alt="Agricultural produce ready for exchange" width={960} height={720} priority sizes="(max-width: 767px) 89vw, 45vw"/></figure>
       </div>

@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: { serverActions: { bodySizeLimit: '8mb' } },
   async headers() {
-    return [{source: '/api/:path*', headers: [{key: 'Cache-Control', value: 'private, no-store'}]}, {
+    return [{source: '/api/:path*', headers: [{key: 'Cache-Control', value: 'private, no-store'}, {key: 'X-Robots-Tag', value: 'noindex, nofollow'}]}, ...['dashboard','listings','matches','demand','orders','move','impact','organization','settings','admin','rescue','exchange','onboarding','notifications','trade-waste','city','collector','events','hubs','infrastructure','learn','missions','producer','trace-center','wallet','entry','signin','signup','forgot-password','reset-password'].map(route=>({source: `/${route}/:path*`,headers:[{key:'X-Robots-Tag',value:'noindex, nofollow'}]})), {
       source: '/(.*)',
       headers: [
         { key: 'X-Content-Type-Options', value: 'nosniff' },

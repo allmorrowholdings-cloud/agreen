@@ -56,7 +56,7 @@ export function Nav() {
       {createElement('allmorrow-navigation', {logo: appPath('/allmorrow-navigation-logo.png')},
         <nav aria-label="Allmorrow"><a href="https://www.allmorrow.com/">Allmorrow</a> <a href="https://www.allmorrow.com/products/">Products</a></nav>)}
     </div>
-    <header className="ag-product-bar"><Brand compact/><div>
+    <header className="ag-product-bar ag-installed"><Brand compact/><div>
       <Link className="ag-browser-link" href="/marketplace">Explore</Link><Link className="ag-browser-link" href="/entry">Workspace</Link>
       {themeButton}
       <Link className="ag-installed" href="/notifications" aria-label="Notifications"><Bell/></Link>
