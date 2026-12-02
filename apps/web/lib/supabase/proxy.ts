@@ -23,19 +23,26 @@ export async function updateSession(request: NextRequest) {
   });
   const { data: { user } } = await supabase.auth.getUser();
   const pathname = request.nextUrl.pathname;
+  const redirectWithCookies = (url: URL) => {
+    const target = NextResponse.redirect(url);
+    response.cookies.getAll().forEach(cookie => {
+      target.cookies.set(cookie);
+    });
+    return target;
+  };
   const needsAuth = protectedPaths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
   if (needsAuth && !user) {
     const url = request.nextUrl.clone();
     url.pathname = '/signin';
     url.search = '';
     url.searchParams.set('next', pathname + request.nextUrl.search);
-    return NextResponse.redirect(url);
+    return redirectWithCookies(url);
   }
   if (user && (pathname === '/signin' || pathname === '/signup')) {
     const url = request.nextUrl.clone();
     url.pathname = '/entry';
     url.search = '';
-    return NextResponse.redirect(url);
+    return redirectWithCookies(url);
   }
   return response;
 }

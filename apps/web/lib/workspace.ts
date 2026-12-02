@@ -13,7 +13,10 @@ const resolveWorkspaceContext=cache(async(requireOrganization:boolean):Promise<W
     dataClient.from('profiles').select('*').eq('id',user.id).maybeSingle(),
     dataClient.from('organization_members').select('role, organization_id, organization:organizations(*)').eq('user_id',user.id).order('created_at',{ascending:true}).limit(1).maybeSingle()
   ]);
-  if(membershipError)console.error('workspace membership',membershipError.message);
+  if(membershipError){
+    console.error('workspace membership',membershipError.message);
+    throw new Error('Unable to load workspace membership. Please try again.');
+  }
   const membership=membershipRow&&(membershipRow as any).organization?membershipRow:null;
   if(requireOrganization&&!membership)redirect('/onboarding');
   return{user,profile:profile||null,membership:(membership as any)||null};
