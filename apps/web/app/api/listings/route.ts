@@ -22,6 +22,7 @@ export async function POST(request: Request) {
       .from('organization_members')
       .select('organization_id,role')
       .eq('user_id', user.id)
+      .order('created_at', { ascending: true })
       .limit(1)
       .single();
     if (!membership) return NextResponse.json({ error: 'Create an organization workspace first.' }, { status: 409 });

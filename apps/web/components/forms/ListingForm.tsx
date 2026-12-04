@@ -28,6 +28,7 @@ export function ListingForm({kind}:{kind:'rescue'|'exchange'}){
   async function submit(e:React.FormEvent<HTMLFormElement>){
     e.preventDefault();
     setBusy(true);setError('');setProgress('Validating listing…');
+    let savedListingId:string|null=null;
     try{
       const form=new FormData(e.currentTarget);
       const files=form.getAll('images').filter((v):v is File=>v instanceof File&&v.size>0).slice(0,5);
@@ -46,6 +47,7 @@ export function ListingForm({kind}:{kind:'rescue'|'exchange'}){
       const res=await fetch(appPath('/api/listings'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
       const body=await res.json();
       if(!res.ok)throw new Error(body.error||'Could not create listing.');
+      savedListingId=body.data.id;
 
       let completed=0;
       for(const file of files){
@@ -64,7 +66,17 @@ export function ListingForm({kind}:{kind:'rescue'|'exchange'}){
       setProgress(publish?'Published.':'Draft saved.');
       router.push(`/listings/${body.data.id}`);
       router.refresh();
-    }catch(err){setError(err instanceof Error?err.message:'Could not create listing.');setProgress('');setBusy(false)}
+    }catch(err){
+      if(savedListingId){
+        setProgress('Your listing was saved. Opening the listing so you can complete its photos or publication.');
+        router.push(`/listings/${savedListingId}`);
+        router.refresh();
+        return;
+      }
+      setError(err instanceof Error?err.message:'Could not create listing.');
+      setProgress('');
+      setBusy(false);
+    }
   }
 
   const cats=kind==='rescue'?rescueCats:exchangeCats;

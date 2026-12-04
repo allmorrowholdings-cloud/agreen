@@ -15,7 +15,10 @@ export async function POST(request:Request,{params}:{params:Promise<{id:string}>
     if(!user)return NextResponse.json({error:'Unauthorized'},{status:401});
 
     const body=await request.json();
-    const action=body.action==='decline'?'decline':'accept';
+    if(!body || !['accept','decline'].includes(body.action)){
+      return NextResponse.json({error:'Select a valid offer decision.'},{status:400});
+    }
+    const action=body.action;
     const admin=createAdminClient();
 
     const {data:offer,error:offerError}=await admin

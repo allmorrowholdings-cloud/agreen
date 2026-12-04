@@ -19,6 +19,7 @@ export async function POST(request: Request) {
       .from('organization_members')
       .select('organization_id,role,organization:organizations(verification_status)')
       .eq('user_id', user.id)
+      .order('created_at', { ascending: true })
       .limit(1)
       .single();
     if (!membership) return NextResponse.json({ error: 'Create an organization workspace first.' }, { status: 409 });
@@ -32,6 +33,9 @@ export async function POST(request: Request) {
     const { data: listing } = await supabase.from('resource_listings').select('*').eq('id', d.listingId).single();
     if (!listing) return NextResponse.json({ error: 'Listing not found.' }, { status: 404 });
     if (!['active', 'matched'].includes(listing.status)) return NextResponse.json({ error: 'This listing is not accepting offers.' }, { status: 409 });
+    if (listing.expires_at && Date.parse(listing.expires_at) <= Date.now()) {
+      return NextResponse.json({ error: 'This listing has expired.' }, { status: 409 });
+    }
     if (listing.organization_id === membership.organization_id) return NextResponse.json({ error: 'You cannot make an offer on your own listing.' }, { status: 400 });
     if (d.quantity > Number(listing.quantity)) return NextResponse.json({ error: 'Offer quantity exceeds available quantity.' }, { status: 400 });
 

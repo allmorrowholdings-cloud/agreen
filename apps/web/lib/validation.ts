@@ -24,7 +24,15 @@ export const listingSchema = z.object({
   availableAt: z.string().min(4, 'Select when the resource is available.'),
   harvestedAt: z.string().optional().default(''),
   expiresAt: z.string().optional().default(''),
-  askingPrice: z.coerce.number().nonnegative('Asking price cannot be negative.'),
+  askingPrice: z.preprocess(
+    value => (
+      value == null ||
+      (typeof value === 'string' && !value.trim()) ||
+      typeof value === 'boolean' ||
+      (typeof value !== 'number' && typeof value !== 'string')
+    ) ? undefined : value,
+    z.coerce.number().finite().nonnegative('Asking price cannot be negative.')
+  ),
   negotiable: z.coerce.boolean().default(true),
   currency: z.enum(['GHS','NGN','KES','ZAR','RWF','ZMW']),
   locationLabel: z.string().trim().min(2).max(180),
@@ -37,6 +45,42 @@ export const listingSchema = z.object({
   recurringFrequency: z.enum(['one_time','weekly','monthly','continuous']).default('one_time'),
   saveAsDraft: z.coerce.boolean().default(false)
 }).superRefine((d,ctx)=>{
+  const available = Date.parse(d.availableAt);
+  const harvested = d.harvestedAt ? Date.parse(d.harvestedAt) : null;
+  const expires = d.expiresAt ? Date.parse(d.expiresAt) : null;
+
+  if(!Number.isFinite(available)){
+    ctx.addIssue({code:z.ZodIssueCode.custom,path:['availableAt'],message:'Select a valid availability date.'});
+  }
+
+  if(harvested !== null && !Number.isFinite(harvested)){
+    ctx.addIssue({code:z.ZodIssueCode.custom,path:['harvestedAt'],message:'Select a valid preparation date.'});
+  }
+
+  if(expires !== null && !Number.isFinite(expires)){
+    ctx.addIssue({code:z.ZodIssueCode.custom,path:['expiresAt'],message:'Select a valid expiry date.'});
+  }
+
+  if(expires !== null && expires <= available){
+    ctx.addIssue({code:z.ZodIssueCode.custom,path:['expiresAt'],message:'Expiry must be later than availability.'});
+  }
+
+  if(harvested !== null && harvested > available){
+    ctx.addIssue({code:z.ZodIssueCode.custom,path:['harvestedAt'],message:'Preparation cannot be later than availability.'});
+  }
+
+  if((d.latitude == null) !== (d.longitude == null)){
+    ctx.addIssue({code:z.ZodIssueCode.custom,path:['latitude'],message:'Both GPS coordinates are required together.'});
+  }
+
+  if(d.latitude != null && (!Number.isFinite(d.latitude) || Math.abs(d.latitude)>90)){
+    ctx.addIssue({code:z.ZodIssueCode.custom,path:['latitude'],message:'Invalid latitude.'});
+  }
+
+  if(d.longitude != null && (!Number.isFinite(d.longitude) || Math.abs(d.longitude)>180)){
+    ctx.addIssue({code:z.ZodIssueCode.custom,path:['longitude'],message:'Invalid longitude.'});
+  }
+
   if(d.kind==='rescue'){
     if(!d.harvestedAt)ctx.addIssue({code:z.ZodIssueCode.custom,path:['harvestedAt'],message:'Select when this resource was harvested or prepared.'});
     if(!d.expiresAt)ctx.addIssue({code:z.ZodIssueCode.custom,path:['expiresAt'],message:'Select the latest useful date/time.'});
@@ -63,7 +107,15 @@ export const demandSchema = z.object({
 export const offerSchema = z.object({
   listingId: z.string().uuid(),
   quantity: z.coerce.number().positive(),
-  unitPrice: z.coerce.number().nonnegative(),
+  unitPrice: z.preprocess(
+    value => (
+      value == null ||
+      (typeof value === 'string' && !value.trim()) ||
+      typeof value === 'boolean' ||
+      (typeof value !== 'number' && typeof value !== 'string')
+    ) ? undefined : value,
+    z.coerce.number().finite().nonnegative()
+  ),
   pickupTerms: z.string().trim().max(800).optional().default(''),
   note: z.string().trim().max(1000).optional().default(''),
   expiresInHours: z.coerce.number().min(1).max(168).default(24)
